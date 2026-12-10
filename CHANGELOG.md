@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.24 - 2026-12-10
+
+### Features
+
+- Files under `harnesses/<harness>/links/` are linked into the harness home at the same relative path and follow your repository on every install, unlike seeds, which are copied once and then left to you. (#24)
+
 ## 0.0.23 - 2026-10-29
 
 ### Fixes
