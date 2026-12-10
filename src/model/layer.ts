@@ -3,11 +3,11 @@ import type {
   Asset,
   Diagnostic,
   Entity,
+  HarnessFile,
   HarnessMap,
   HarnessTemplates,
   Instructions,
   McpConfig,
-  Seed,
   SupportFile,
 } from "../core/types.js";
 import type { ResolvedSourcePaths, SourcePathName } from "../config/sources.js";
@@ -21,7 +21,8 @@ export interface SourceLayer extends EntityInventory {
   readonly mcp?: McpConfig;
   readonly templates: HarnessMap<HarnessTemplates>;
   readonly assets: readonly Asset[];
-  readonly seeds: readonly Seed[];
+  readonly seeds: readonly HarnessFile[];
+  readonly links: readonly HarnessFile[];
   readonly bin: readonly SupportFile[];
   readonly files: ReadonlyMap<string, SourceFile>;
 }
@@ -85,7 +86,8 @@ export async function readLayer(
   const harnessFiles = await readSource("harnesses");
   const templates: Partial<Record<(typeof harnessIds)[number], HarnessTemplates>> = {};
   const assets: Asset[] = [];
-  const seeds: Seed[] = [];
+  const seeds: HarnessFile[] = [];
+  const links: HarnessFile[] = [];
   for (const harness of harnessIds) {
     const scoped = { ...context, source: "harness-scoped" as const, harness };
     const subtree = (kind: string) =>
@@ -114,13 +116,17 @@ export async function readLayer(
             };
           }),
       };
-    for (const file of subtree("seeds"))
-      seeds.push({
-        harness,
-        sourcePath: file.sourcePath,
-        relPath: file.relPath,
-        mode: file.mode,
-      });
+    for (const [kind, list] of [
+      ["seeds", seeds],
+      ["links", links],
+    ] as const)
+      for (const file of subtree(kind))
+        list.push({
+          harness,
+          sourcePath: file.sourcePath,
+          relPath: file.relPath,
+          mode: file.mode,
+        });
     const assetRoot = join(input.sourcePaths.harnesses, harness, "assets");
     const assetNames = new Set([
       ...subtree("assets").map((file) => file.relPath.split("/")[0]),
@@ -175,6 +181,7 @@ export async function readLayer(
     templates,
     assets,
     seeds,
+    links,
     bin,
     files: inventory,
     ...(instructions ? { instructions } : {}),

@@ -133,6 +133,7 @@ export function modelFixture(
     templates: {},
     assets: [],
     seeds: [],
+    links: [],
     bin: [],
     harnesses: {
       opencode: sourcesFor("opencode"),

@@ -29,11 +29,13 @@ it("honors the agent-directory environment override when resolving default paths
   });
 });
 
-it("describes every install target when templates and seeds are present", async () => {
-  // Given: optional models, a configured content directory, and a seed payload.
+it("describes every install target when templates seeds and links are present", async () => {
+  // Given: optional models, a configured content directory, a seed payload, and a linked file.
   const ctx = withTemplates(sample.ctx, { "models.json": { providers: {} } });
   const sourcePath = join(sample.root, "seed.json");
   await writeFile(sourcePath, '{"completed":[]}\n');
+  const linkPath = join(sample.root, "relay.js");
+  await writeFile(linkPath, "export {};\n");
   const harness = ctx.snapshot.config.harnesses.omo;
   if (harness === undefined) throw new TypeError("Missing harness.");
   const root = join(sample.root, "content");
@@ -52,13 +54,22 @@ it("describes every install target when templates and seeds are present", async 
     model: {
       ...ctx.model,
       seeds: [{ harness: "omo" as const, sourcePath, relPath: "state.json", mode: 0o600 }],
+      links: [
+        {
+          harness: "omo" as const,
+          sourcePath: linkPath,
+          relPath: "extensions/relay.js",
+          mode: 0o644,
+        },
+      ],
     },
   };
   const generation = join(sample.root, "current/omo");
   // When: rendering and target planning run without installing.
   const result = await adapter.render(input);
   const actions = adapter.targets(input, join(sample.root, "current"));
-  // Then: files link from a stable generation, skills are exclusive, and seeds remain copy-if-missing.
+  // Then: files link from a stable generation, skills are exclusive, seeds remain copy-if-missing,
+  // and linked files keep their relative path.
   expect(actions).toContainEqual({
     kind: "link",
     source: join(generation, "omo.jsonc"),
@@ -82,6 +93,11 @@ it("describes every install target when templates and seeds are present", async 
     target: join(root, "state.json"),
   });
   expect(actions).toContainEqual({
+    kind: "link",
+    source: join(generation, "links/extensions/relay.js"),
+    target: join(root, "extensions/relay.js"),
+  });
+  expect(actions).toContainEqual({
     kind: "jsonArrayMerge",
     target: join(root, "settings.json"),
     jsonPath: "/skills",
@@ -95,6 +111,12 @@ it("describes every install target when templates and seeds are present", async 
     relPath: "seeds/state.json",
     content: Buffer.from('{"completed":[]}\n'),
     mode: 0o600,
+  });
+  expect(result.files).toContainEqual({
+    kind: "file",
+    relPath: "links/extensions/relay.js",
+    content: Buffer.from("export {};\n"),
+    mode: 0o644,
   });
 });
 

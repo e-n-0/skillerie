@@ -120,7 +120,7 @@ it("retains instruction bytes when instructions are discovered", async () => {
   });
 });
 
-it("discovers harness resources when templates assets and seeds exist", async () => {
+it("discovers harness resources when templates assets seeds and links exist", async () => {
   // Given
   await repo.put("harnesses/omo/templates/nested/config.jsonc", "{ /* comment */ }\n");
   await repo.put("harnesses/omo/templates/config.toml", "enabled = true\n");
@@ -129,6 +129,7 @@ it("discovers harness resources when templates assets and seeds exist", async ()
   await repo.put("harnesses/omo/assets/plugins/plugin.js", "export {};\n");
   await repo.put("harnesses/omo/assets/theme.json", "{}");
   await repo.put("harnesses/omo/seeds/state/ready", "1");
+  await repo.put("harnesses/omo/links/extensions/relay.js", "export {};\n");
   await repo.put("bin/helper.sh", "exit 0\n");
   // When
   const model = await discover(repo.root);
@@ -144,6 +145,9 @@ it("discovers harness resources when templates assets and seeds exist", async ()
     ["theme.json", "file", "omo"],
   ]);
   expect(model.seeds[0]?.relPath).toBe("state/ready");
+  expect(model.links.map((link) => [link.relPath, link.harness])).toEqual([
+    ["extensions/relay.js", "omo"],
+  ]);
   expect(model.bin[0]?.relPath).toBe("helper.sh");
 });
 

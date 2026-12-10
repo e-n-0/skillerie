@@ -57,7 +57,7 @@ export async function buildSnapshot(
       ...Object.values(model.templates).flatMap((templates) =>
         templates.files.map((file) => file.file),
       ),
-      ...model.seeds.map((seed) => seed.sourcePath),
+      ...[...model.seeds, ...model.links].map((file) => file.sourcePath),
       ...model.bin.map((file) => file.sourcePath),
       ...(model.instructions ? [model.instructions.file] : []),
       ...(model.mcp ? [model.mcp.file] : []),

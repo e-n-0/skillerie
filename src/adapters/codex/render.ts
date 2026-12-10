@@ -92,13 +92,17 @@ export async function render(ctx: ResolvedContext): Promise<RenderResult> {
       mode: (await stat(asset.sourcePath)).mode & 0o777,
     });
   }
-  for (const seed of ctx.model.seeds.filter((item) => item.harness === "codex"))
-    files.push({
-      kind: "file",
-      relPath: `seeds/${seed.relPath}`,
-      content: await readFile(seed.sourcePath),
-      mode: seed.mode,
-    });
+  for (const [kind, list] of [
+    ["seeds", ctx.model.seeds],
+    ["links", ctx.model.links],
+  ] as const)
+    for (const entry of list.filter((item) => item.harness === "codex"))
+      files.push({
+        kind: "file",
+        relPath: `${kind}/${entry.relPath}`,
+        content: await readFile(entry.sourcePath),
+        mode: entry.mode,
+      });
   for (const template of ctx.model.templates.codex?.files ?? []) {
     if (template.relPath !== "config.toml")
       files.push({

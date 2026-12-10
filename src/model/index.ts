@@ -77,6 +77,7 @@ export async function discoverSources(
     ...resolveEntities({ ...user, skills: [...user.skills, ...imported.skills] }, config),
     templates: user.templates,
     seeds: user.seeds,
+    links: user.links,
     bin: user.bin,
     ...(user.instructions ? { instructions: user.instructions } : {}),
     ...(user.mcp ? { mcp: config.mcp ? selectMcp(user.mcp, config.mcp) : user.mcp } : {}),

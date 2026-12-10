@@ -56,5 +56,11 @@ export function targets(ctx: ResolvedContext, generationDir: string): readonly A
       source: join(root, "seeds", seed.relPath),
       target: join(ctx.paths.home, seed.relPath),
     });
+  for (const link of ctx.model.links.filter((item) => item.harness === "codex"))
+    actions.push({
+      kind: "link",
+      source: join(root, "links", link.relPath),
+      target: join(ctx.paths.home, link.relPath),
+    });
   return actions;
 }
