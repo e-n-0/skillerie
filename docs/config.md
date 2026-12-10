@@ -13,7 +13,8 @@ bin/                        # helper scripts, referenced from mcp.json with ${re
 harnesses/<harness>/
   templates/                # native settings files, merged with generated content
   assets/<name>             # automatically selected files or directories, linked as-is
-  seeds/                    # copied only when missing
+  seeds/                    # copied only when missing, then owned by you
+  links/                    # linked at the same relative path and kept up to date
   skills/<name>/SKILL.md    # skills for this harness only
   agents/<name>.md          # agents for this harness only
 ```

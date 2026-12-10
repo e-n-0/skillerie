@@ -174,9 +174,12 @@ function opencodeProvidesInstructions(ctx: ResolvedContext): boolean {
 
 export async function renderPayloads(ctx: ResolvedContext, diagnostics: Diagnostic[]) {
   const files: RenderedFile[] = [];
-  for (const seed of ctx.model.seeds.filter((entry) => entry.harness === "omo")) {
-    files.push(file(`seeds/${seed.relPath}`, await readFile(seed.sourcePath), seed.mode));
-  }
+  for (const [kind, list] of [
+    ["seeds", ctx.model.seeds],
+    ["links", ctx.model.links],
+  ] as const)
+    for (const entry of list.filter((item) => item.harness === "omo"))
+      files.push(file(`${kind}/${entry.relPath}`, await readFile(entry.sourcePath), entry.mode));
   for (const asset of ctx.model.harnesses.omo?.assets ?? []) {
     switch (asset.kind) {
       case "file": {

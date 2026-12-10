@@ -11,7 +11,8 @@ strict tool allowlists, read-only access, and shell denial.
 
 The runtime configuration lives in the harness home. Agent content defaults to
 `~/.omo/agent` and honors `OMO_CODING_AGENT_DIR` and the resolved `agentDir` option.
-Seed actions copy only when missing. Skill filters are owned JSON array merges,
+Seed actions copy only when missing; files under `links/` become managed links at
+the same relative path. Skill filters are owned JSON array merges,
 not a generated replacement for the user's settings file.
 
 Headless checks use the template's `$schema` URL, with an in-process schema cache,

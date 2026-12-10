@@ -22,7 +22,7 @@ OMO splits its files across two directories:
 | `<agent dir>/models.json` | link | Only when you provide a `models.json` template |
 | `<agent dir>/settings.json` | JSON array merge | Skill exclusions, with `shared.agentsSkillsDir: dedupe` |
 
-Seeds from `harnesses/omo/seeds/` are copied into the agent directory when missing. Discovered assets are selected automatically and linked into the agent directory under their own names; use `assets` entity selection to exclude them.
+Seeds from `harnesses/omo/seeds/` are copied into the agent directory when missing; use them for files OMO writes to, such as state. Files in `harnesses/omo/links/` are linked into the agent directory at the same relative path, so `links/extensions/relay.js` becomes `<agent dir>/extensions/relay.js` and follows your repository. Discovered assets are selected automatically and linked into the agent directory under their own names; use `assets` entity selection to exclude them.
 
 ## omo.jsonc
 

@@ -22,6 +22,7 @@ it("hashes every input family when a source model is captured", async () => {
     "harnesses/omo/templates/settings.json",
     "harnesses/omo/assets/plugins/plugin.js",
     "harnesses/omo/seeds/ready",
+    "harnesses/omo/links/extensions/relay.js",
   ];
   for (const file of files) await repo.put(file, "abc");
   await repo.put("skills/example/SKILL.md", skill("example"));

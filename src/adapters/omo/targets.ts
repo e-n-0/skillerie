@@ -38,6 +38,13 @@ export function targets(ctx: ResolvedContext, generationDir: string): readonly A
       target: join(root, seed.relPath),
     });
   }
+  for (const link of ctx.model.links.filter((entry) => entry.harness === "omo")) {
+    actions.push({
+      kind: "link",
+      source: join(generation, "links", link.relPath),
+      target: join(root, link.relPath),
+    });
+  }
   for (const asset of ctx.model.harnesses.omo?.assets ?? []) {
     actions.push({
       kind: "link",

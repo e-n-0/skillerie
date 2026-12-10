@@ -14,7 +14,7 @@ Home: `harnesses.codex.path`, or `$CODEX_HOME`, or `~/.codex`.
 | `agents/` | exclusive tree | One TOML file per agent, plus `general-purpose.toml` |
 | `config.toml` | managed blocks | Settings from your template and the MCP servers |
 
-Other templates are linked into the home under their own names. Seeds from `harnesses/codex/seeds/` are copied into the home when missing.
+Other templates are linked into the home under their own names. Seeds from `harnesses/codex/seeds/` are copied into the home when missing. Files in `harnesses/codex/links/` are linked into the home at the same relative path.
 
 Discovered assets are selected automatically and linked file by file; use `assets` entity selection to exclude them. Files ending in `.rules` are placed under `rules/` (Codex exec policy rules); everything else keeps its path relative to the home.
 

@@ -116,8 +116,11 @@ export interface Asset extends Entity {
   readonly kind: "file" | "directory";
 }
 
-/** A copy-if-missing file that becomes user-owned after installation. */
-export interface Seed {
+/**
+ * A file from a harness's `seeds/` or `links/` directory. Seeds are copied when missing and
+ * then owned by the user; links are managed symlinks placed at the same relative path.
+ */
+export interface HarnessFile {
   readonly harness: HarnessId;
   readonly sourcePath: string;
   readonly relPath: string;
@@ -143,7 +146,8 @@ export interface SourceModel {
   readonly mcp?: McpConfig;
   readonly templates: HarnessMap<HarnessTemplates>;
   readonly assets: readonly Asset[];
-  readonly seeds: readonly Seed[];
+  readonly seeds: readonly HarnessFile[];
+  readonly links: readonly HarnessFile[];
   readonly bin: readonly SupportFile[];
   /** Retain the shared inventory above for diagnostics about excluded references. */
   readonly harnesses: HarnessMap<HarnessSources>;

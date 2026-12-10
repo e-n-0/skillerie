@@ -99,6 +99,7 @@ it("passes model MCP through unchanged when selection is undefined", async () =>
     templates: {},
     assets: [],
     seeds: [],
+    links: [],
     bin: [],
     files: new Map<string, SourceFile>(),
     mcp,
